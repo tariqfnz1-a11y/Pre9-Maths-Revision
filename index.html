@@ -1,1 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b5d">
+<title>Pre-9 Mathematics | Winter Revision – 29 December 2026</title>
+<style>
+:root{--navy:#123b5d;--blue:#1769aa;--teal:#0b8878;--gold:#f2b544;--ink:#1c2935;--muted:#647484;--paper:#f4f7fb;--line:#dbe4ed;--white:#fff;--good:#147a45;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102f4c,#1769aa);color:white;padding:30px max(20px,calc((100% - 1120px)/2)) 26px}
+header .eyebrow{color:#c9e5ff;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:.35rem 0}.sub{color:#e4f2ff;max-width:780px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:5px 12px;font-size:.85rem}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow:auto;padding:9px max(12px,calc((100% - 1120px)/2))}
+nav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-weight:650;padding:8px 12px;border-radius:9px}nav a:hover{background:#eaf3fb}
+main{max-width:1120px;margin:24px auto;padding:0 18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 4px 16px #173b5b0a}
+h2{color:var(--navy);margin:0 0 12px;font-size:1.45rem}h3{color:#174c73;margin:18px 0 8px}.lead{color:var(--muted);margin-top:-4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.mini{background:#f7fafd;border:1px solid var(--line);border-radius:12px;padding:15px}
+button,.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}button:hover,.btn:hover{filter:brightness(.93)}button.secondary{background:#e8f1f8;color:var(--navy)}button.teal{background:var(--teal)}button.gold{background:#f2b544;color:#342508}
+input,select{font:inherit;padding:9px 10px;border:1px solid #b9c9d8;border-radius:8px;max-width:100%;background:white;color:var(--ink)}
+label{display:block;font-weight:650;margin:8px 0 4px}.math{font-family:Cambria,"Times New Roman",serif;font-size:1.2rem;background:#f0f6fb;border-radius:8px;padding:8px 12px;display:inline-block}
+.note{border-left:4px solid var(--gold);padding:10px 13px;background:#fff8e9;border-radius:5px;margin:12px 0}
+.feedback{padding:10px 12px;border-radius:8px;margin-top:10px;display:none}.feedback.show{display:block}.ok{background:#e9f7ef;color:var(--good)}.no{background:#fff0ef;color:var(--bad)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.tabs button{background:#e8f1f8;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}
+.panel{display:none}.panel.active{display:block}
+canvas{width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.diagram{display:flex;align-items:center;justify-content:center;min-height:180px;background:#f7fafd;border-radius:12px;padding:10px}
+ul.tight{margin:6px 0;padding-left:20px}li{margin:4px 0}
+.qrow{padding:13px 0;border-bottom:1px solid var(--line)}.qrow:last-child{border:0}
+.progress{height:9px;background:#e6edf4;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.small{font-size:.9rem;color:var(--muted)}.tag{display:inline-block;background:#e7f2fb;color:#15527d;padding:2px 8px;border-radius:20px;font-size:.78rem;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:25px 15px 38px}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid var(--line);padding:8px;text-align:left}th{background:#edf4fa}
+@media(max-width:600px){.card{padding:16px}header{padding:24px 18px}nav{padding:8px}}
+section{scroll-margin-top:70px}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details.done{border-color:var(--teal);background:#effaf6}details.done summary::after{content:" ✓ mastered";color:var(--good)}
+#venn .r{fill:var(--gold);opacity:0}#venn .r.on{opacity:.8}
+.sim svg{width:100%;max-width:420px;height:auto;display:block;margin:10px auto}.sim input[type=range]{width:100%}.sim{margin-bottom:14px}
+#cjMove{transition:transform 1s}@media(prefers-reduced-motion:reduce){#cjMove{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Pre-9 Mathematics • Winter Learning Journey</div>
+ <h1>Explore, Practise, Master</h1>
+ <div class="sub">An interactive revision room for Real Numbers and Sets & Functions. Learn the ideas, test examples, explore Venn diagrams, and practise the assigned textbook exercises.</div>
+ <div class="meta"><span class="pill">Tuesday, 29 December 2026</span><span class="pill">Exercise 1.2 • Complete</span><span class="pill">Exercise 3.2 • Questions 1–10</span><span class="pill">Self-paced learning</span></div>
+</header>
+<nav>
+<a href="#start">Start here</a><a href="#master">Concepts to master</a><a href="#lab">Simulation lab</a><a href="#real">Real numbers</a><a href="#sets">Sets & Venn diagrams</a><a href="#practice">Assigned practice</a><a href="#quiz">Quick quiz</a><a href="#progress">My progress</a>
+</nav>
+<main>
+<section class="card" id="start">
+<h2>Today’s learning route</h2>
+<p class="lead">Work through the short lessons first, then use the interactive tools before attempting the textbook questions independently.</p>
+<div class="grid">
+ <div class="mini"><span class="tag">Part A</span><h3>Real Numbers</h3><p>Rationalising denominators, laws of exponents, surds and simplifying expressions.</p><a href="#real">Go to the lesson →</a></div>
+ <div class="mini"><span class="tag">Part B</span><h3>Sets & Functions</h3><p>Roster form, union, intersection, complements, De Morgan’s laws and counting.</p><a href="#sets">Explore sets →</a></div>
+ <div class="mini"><span class="tag">Part C</span><h3>Textbook practice</h3><p>Complete all of Exercise 1.2 and Questions 1–10 of Exercise 3.2.</p><a href="#practice">Open checklist →</a></div>
+</div>
+<div class="note"><b>Learning reminder:</b> Try each problem on paper before opening a hint or checking an answer. Show every important step in your notebook.</div>
+</section>
 
+<section class="card" id="master">
+<h2>Concepts to master</h2>
+<p class="lead">Open a concept, answer its question aloud or on paper, then reveal the answer. Mark it mastered only if you got it without help.</p>
+<div class="progress"><span id="mBar"></span></div><p class="small" id="mCount"></p><div id="mList"></div>
+<h3>Endless drill</h3>
+<div class="mini"><p class="math" id="dQ"></p><br><label for="dA">Your answer (a number)</label><input id="dA" type="number"> <button id="dGo">Check</button> <button class="secondary" id="dNext">New question</button><div id="dFb" class="feedback" aria-live="polite"></div><p class="small" id="dScore">Streak: 0</p></div>
+</section>
+
+<section class="card" id="lab">
+<h2>Simulation lab</h2><p class="lead">Predict what will happen, then move a slider or tap to test it.</p>
+
+<div class="mini sim"><h3>1. The power ladder: why is a⁰ = 1?</h3><label for="plA">Base</label><select id="plA"><option>2</option><option>3</option><option>5</option></select><label for="plN">Power n</label><input id="plN" type="range" min="-4" max="4" value="3"><div id="plOut" aria-live="polite"></div><p class="small">Each step down divides by the base. Keep stepping past 1 and you get fractions, not negative numbers.</p></div>
+
+<div class="mini sim"><h3>2. Surd squares: why is √72 = 6√2?</h3><label for="sqN">Area of the big square</label><select id="sqN"><option>8</option><option>18</option><option>50</option><option selected>72</option><option>75</option><option>98</option></select><svg id="sqSvg" viewBox="0 0 200 200" role="img" aria-label="Square split into equal smaller squares"></svg><button id="sqGo">Split the square</button><p id="sqOut" aria-live="polite"></p></div>
+
+<div class="mini sim"><h3>3. Conjugates: cut and move</h3><label for="cjA">a</label><input id="cjA" type="range" min="3" max="8" value="5"><label for="cjB">b (area of the corner removed)</label><input id="cjB" type="range" min="2" max="8" value="4"><svg id="cjSvg" role="img" aria-label="Square with a corner removed, rearranged into a rectangle"></svg><button id="cjGo">Move the piece</button><p id="cjOut" aria-live="polite"></p></div>
+
+<div class="mini sim"><h3>4. Class of 40: why subtract the overlap?</h3><label for="ieA">Students who like cricket</label><input id="ieA" type="range" min="0" max="40" value="22"><label for="ieB">Students who like hockey</label><input id="ieB" type="range" min="0" max="40" value="18"><label for="ieX">Students who like both</label><input id="ieX" type="range" min="0" max="40" value="8"><svg id="ieSvg" viewBox="0 0 200 100" role="img" aria-label="Forty students as coloured dots"></svg><p class="small">Blue: cricket only. Green: hockey only. Gold: both. Grey: neither.</p><p id="ieOut" aria-live="polite"></p></div>
+
+<div class="mini sim"><h3>5. Sort the numbers</h3><p>U = {1,…,20}, A = multiples of 2, B = multiples of 3. Where does this number belong?</p><p class="math" id="soN"></p><div class="tabs" id="soBtns"><button data-g="1">A only</button><button data-g="2">B only</button><button data-g="3">A ∩ B</button><button data-g="0">(A ∪ B)′</button></div><div id="soFb" class="feedback" aria-live="polite"></div><p id="soList" class="small"></p></div>
+</section>
+
+<section class="card" id="real">
+<h2>1. Real Numbers — concepts & simulations</h2>
+<div class="tabs" data-tabs="real"><button class="active" data-panel="rational">Rationalising</button><button data-panel="powers">Exponents</button><button data-panel="surds">Surds explorer</button></div>
+<div class="panel active" id="rational">
+ <h3>What does rationalising mean?</h3>
+ <p>To <b>rationalise a denominator</b> is to rewrite a fraction so that its denominator is rational (contains no surd). Multiply the numerator and denominator by a suitable factor without changing the fraction’s value.</p>
+ <div class="grid">
+  <div class="mini"><b>Single surd</b><p class="math">a/√b × √b/√b = a√b/b</p><p>Multiply by the same surd.</p></div>
+  <div class="mini"><b>Binomial denominator</b><p class="math">1/(a + √b) × (a − √b)/(a − √b)</p><p>Use the conjugate. The middle terms cancel.</p></div>
+ </div>
+ <h3>Try the rationalising machine</h3>
+ <p class="small">Explore the same patterns used in Exercise 1.2, Question 1.</p>
+ <div class="grid">
+  <div class="mini">
+   <label for="ratType">Choose a denominator pattern</label>
+   <select id="ratType"><option value="single">Single surd:  a / √b</option><option value="plus">Binomial:  a / (m + √b)</option><option value="minus">Binomial:  a / (m − √b)</option></select>
+   <div class="grid">
+    <div><label for="ratA">Numerator a</label><input id="ratA" type="number" value="5"></div>
+    <div><label for="ratM">Integer m</label><input id="ratM" type="number" value="3"></div>
+    <div><label for="ratB">Radicand b</label><input id="ratB" type="number" min="1" value="2"></div>
+   </div>
+   <button id="ratGo">Rationalise it</button><div id="ratResult" class="feedback"></div>
+  </div>
+  <div class="mini"><b>Why does the conjugate work?</b><p class="math">(m + √b)(m − √b) = m² − b</p><p>This is the difference of two squares. The irrational middle terms cancel, leaving a rational number when m and b are rational.</p><p class="small">If m² = b, the denominator becomes zero; avoid that case.</p></div>
+ </div>
+ <h3>Worked example</h3><p class="math">13/(4 + √3) × (4 − √3)/(4 − √3)</p><p class="math">= 13(4 − √3)/(16 − 3) = 4 − √3</p>
+</div>
+<div class="panel" id="powers">
+ <h3>Laws of exponents</h3>
+ <div class="grid">
+  <div class="mini"><p class="math">aᵐ × aⁿ = aᵐ⁺ⁿ</p><p>When multiplying like bases, add powers.</p></div>
+  <div class="mini"><p class="math">aᵐ ÷ aⁿ = aᵐ⁻ⁿ</p><p>When dividing like bases, subtract powers (a ≠ 0).</p></div>
+  <div class="mini"><p class="math">(aᵐ)ⁿ = aᵐⁿ</p><p>When raising a power to a power, multiply powers.</p></div>
+  <div class="mini"><p class="math">a⁰ = 1</p><p>For a ≠ 0, any non-zero base to power zero is one.</p></div>
+  <div class="mini"><p class="math">a⁻ⁿ = 1/aⁿ</p><p>A negative exponent means reciprocal.</p></div>
+  <div class="mini"><p class="math">a¹/ⁿ = ⁿ√a</p><p>A fractional exponent represents a root.</p></div>
+ </div>
+ <h3>Exponent simulator</h3><p>Enter a common base and two powers. Choose an operation and see how the exponent changes.</p>
+ <div class="mini">
+  <div class="grid"><div><label for="base">Base (non-zero)</label><input id="base" type="number" value="2"></div><div><label for="exp1">First exponent m</label><input id="exp1" type="number" value="3"></div><div><label for="exp2">Second exponent n</label><input id="exp2" type="number" value="2"></div></div>
+  <label for="expOp">Operation</label><select id="expOp"><option value="mul">Multiply: aᵐ × aⁿ</option><option value="div">Divide: aᵐ ÷ aⁿ</option><option value="power">Power: (aᵐ)ⁿ</option></select>
+  <button id="expGo">Calculate</button><div id="expResult" class="feedback"></div>
+ </div>
+ <div class="note">Remember: a negative exponent does not make the answer negative. It tells you to take the reciprocal.</div>
+</div>
+<div class="panel" id="surds">
+ <h3>Surds explorer</h3><p>A surd is an irrational root that cannot be simplified to a rational number, such as √2 or √5. Simplify by taking out perfect-square factors.</p>
+ <div class="math">√(k² × n) = k√n</div>
+ <div class="mini" style="margin-top:12px"><label for="surdN">Choose a positive integer under the square root</label><input id="surdN" type="number" min="1" max="500" value="72"><button id="surdGo">Simplify √n</button><div id="surdResult" class="feedback"></div></div>
+ <h3>Conjugate visual</h3><p>For (a + √b), its conjugate is (a − √b). Their product removes the surd terms:</p>
+ <p class="math">(a + √b)(a − √b) = a² − b</p>
+</div>
+</section>
+
+<section class="card" id="sets">
+<h2>2. Sets & Functions — concepts and Venn lab</h2>
+<p class="lead">A set is a well-defined collection of distinct objects. In roster (tabular) form, list its elements inside braces.</p>
+<div class="grid">
+ <div class="mini"><b>Union (A ∪ B)</b><p>All elements that are in A, in B, or in both. Do not repeat an element.</p></div>
+ <div class="mini"><b>Intersection (A ∩ B)</b><p>Only the elements common to both A and B.</p></div>
+ <div class="mini"><b>Complement (A′)</b><p>Elements in the universal set U that are not in A.</p></div>
+ <div class="mini"><b>De Morgan’s laws</b><p class="math">(A ∪ B)′ = A′ ∩ B′</p><p class="math">(A ∩ B)′ = A′ ∪ B′</p></div>
+</div>
+<h3>Interactive Venn diagram builder</h3>
+<p>Enter elements separated by commas. The diagram and the three regions update automatically.</p>
+<div class="grid">
+ <div class="mini"><label for="universe">Universal set U</label><input id="universe" value="1,2,3,4,5,6,7,8,9,10" style="width:100%"><label for="setA">Set A</label><input id="setA" value="2,4,6,8" style="width:100%"><label for="setB">Set B</label><input id="setB" value="3,4,5,6" style="width:100%"><button id="vennGo" class="teal">Update Venn diagram</button><div id="vennText" class="feedback"></div></div>
+ <div class="diagram"><svg id="venn" viewBox="0 0 440 230" width="100%" role="img" aria-label="Venn diagram of two sets"><rect x="10" y="10" width="420" height="210" rx="12" fill="#f6f9fc" stroke="#8ba0b4" stroke-width="2"/><path class="r" data-r="o" fill-rule="evenodd" d="M10 10H430V220H10ZM220 54.75A76 76 0 1 0 220 177.25A76 76 0 1 0 220 54.75Z"/><path class="r" data-r="a" d="M220 54.75A76 76 0 1 0 220 177.25A76 76 0 0 1 220 54.75Z"/><path class="r" data-r="x" d="M220 54.75A76 76 0 0 1 220 177.25A76 76 0 0 1 220 54.75Z"/><path class="r" data-r="b" d="M220 54.75A76 76 0 1 1 220 177.25A76 76 0 0 0 220 54.75Z"/><text x="25" y="32" fill="#526779" font-size="13">U</text><circle cx="175" cy="116" r="76" fill="#6db6ec" fill-opacity=".48" stroke="#1769aa" stroke-width="2"/><circle cx="265" cy="116" r="76" fill="#6bd0b0" fill-opacity=".48" stroke="#0b8878" stroke-width="2"/><text x="135" y="65" fill="#123b5d" font-weight="bold">A</text><text x="300" y="65" fill="#075d52" font-weight="bold">B</text><text id="onlyA" x="140" y="120" text-anchor="middle" font-size="12"></text><text id="both" x="220" y="120" text-anchor="middle" font-size="12" font-weight="bold"></text><text id="onlyB" x="300" y="120" text-anchor="middle" font-size="12"></text><text id="outside" x="220" y="195" text-anchor="middle" font-size="12"></text></svg></div>
+</div>
+<p><b>Shade a region.</b> Predict it first, then tap.</p>
+<div class="tabs" id="shade"><button data-s="a x b">A ∪ B</button><button data-s="x">A ∩ B</button><button data-s="b o">A′</button><button data-s="a o">B′</button><button data-s="a">A − B</button><button data-s="o">(A ∪ B)′ = A′ ∩ B′</button><button data-s="a b o">(A ∩ B)′ = A′ ∪ B′</button></div>
+<h3>Counting with two sets</h3>
+<p class="math">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</p>
+<p>Subtract the intersection once because it was counted in both sets.</p>
+<div class="mini">
+ <p><b>Try the class games example from Exercise 3.2, Q7</b></p>
+ <p>55 students: 34 like cricket, 30 like hockey, and everyone likes at least one.</p>
+ <button id="countShow">Reveal the calculation</button><div id="countResult" class="feedback">Both = 34 + 30 − 55 = <b>9 students</b>.</div>
+</div>
+<h3>Three-set counting</h3>
+<p class="math">n(A ∪ B ∪ C) = n(A)+n(B)+n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C)</p>
+<p class="small">For three sets, add the triple intersection back once after subtracting the pairwise intersections.</p>
+</section>
+
+<section class="card" id="practice">
+<h2>3. Assigned textbook practice</h2>
+<p class="lead">The checklist follows the supplied textbook pages. Tick each item only after attempting it in your notebook.</p>
+<h3>Exercise 1.2 — complete all questions</h3>
+<div id="ex12list">
+ <div class="qrow"><label><input type="checkbox" class="task"> Q1 (i–vi): Rationalise the denominator of all six expressions.</label><div class="small">Use √b/√b for a single surd; use the conjugate for a binomial denominator.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q2 (i–ix): Simplify all nine expressions.</label><div class="small">Apply exponent laws carefully, including negative and fractional exponents. Copy each expression accurately from the textbook.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q3 (i–vi): Given x = 3 + √8, find all six requested values.</label><div class="small">First find 1/x using the conjugate; then build the requested powers and expressions.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q4: Find rational numbers p and q.</label><div class="small">Rationalise (8 − 3√2)/(4 + 3√2), then compare with p + q√2.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q5 (i–iv): Simplify all four expressions.</label><div class="small">Convert fractional powers to roots or integer powers, and use exponent laws.</div></div>
+</div>
+<h3>Exercise 3.2 — Questions 1–10</h3>
+<div id="ex32list">
+ <div class="qrow"><label><input type="checkbox" class="task"> Q1: Multiples of 6 and 8 in U; list A and B, find A ∩ B, draw a Venn diagram.</label><div class="small">U contains multiples of 2 with 0 &lt; x ≤ 30.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q2: List G and H, then find G ∪ H and G ∩ H.</label><div class="small">U = integers 0 &lt; x ≤ 150; G contains powers 2ᵐ for integer m; H contains square numbers. Follow the textbook’s intended integer domain when listing.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q3: For prime numbers P and divisors of 210, find P ∩ Q and P ∪ Q.</label><div class="small">Both sets are restricted to 0 &lt; x ≤ 20.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q4: Verify commutative properties of union and intersection for three pairs of sets.</label><div class="small">Show A ∪ B = B ∪ A and A ∩ B = B ∩ A for each pair.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q5: Verify De Morgan’s laws and draw a Venn diagram.</label><div class="small">Use the given universal set and sets A and B.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q6: Verify three set identities involving U, A and A′.</label><div class="small">Check A ∪ A′ = U, A ∩ U = A, and A ∩ A′ = ∅.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q7: Solve the cricket and hockey counting problem.</label><div class="small">Use the two-set union formula. Check that everyone likes at least one game.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q8: Solve the Urdu, English and Punjabi language problem.</label><div class="small">Use the three-set inclusion–exclusion formula; identify the pairwise intersections and the triple intersection.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q9: Solve the blue shirt, green shirt and cap problem.</label><div class="small">Use three-set counting to determine the number wearing caps.</div></div>
+ <div class="qrow"><label><input type="checkbox" class="task"> Q10: Solve the laptops, tablets and books problem.</label><div class="small">Use three-set inclusion–exclusion to find the number who have books.</div></div>
+</div>
+<div class="note"><b>Textbook accuracy note:</b> The uploaded Exercise 1.2 image contains several small fractional exponents and algebraic expressions that are not fully legible at this resolution. This resource therefore gives the complete question checklist and methods, but learners should copy the exact expressions from their printed textbook rather than relying on a retyped version here.</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>4. Quick knowledge check</h2>
+<p class="lead">Ten short questions. Submit each answer to receive feedback, then check your score.</p>
+<div class="progress"><span id="quizBar"></span></div><p id="quizCount" class="small">0 of 10 answered</p>
+<div id="quizArea"></div>
+<button id="scoreBtn" class="gold">Check my quiz score</button> <button id="retry" class="secondary">Retry quiz</button><div id="scoreResult" class="feedback"></div>
+</section>
+
+<section class="card" id="progress">
+<h2>5. My revision progress</h2>
+<p>Your ticks and mastered concepts are saved in this browser, if it allows storage. This page does not collect or send student information.</p>
+<div class="progress"><span id="taskBar"></span></div><p id="taskCount" class="small">0 of 15 tasks completed</p>
+<button class="secondary" id="resetTasks">Reset checklist</button>
+</section>
+</main>
+<footer>Pre-9 Mathematics Revision • Prepared for The Trust School Lahore<br><b>Technology should serve learning, not dominate it.</b></footer>
+<script>
+const $=id=>document.getElementById(id);
+function show(el,msg,good=true){el.innerHTML=msg;el.className='feedback show '+(good?'ok':'no')}
+document.querySelectorAll('[data-tabs]').forEach(group=>group.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;group.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));['rational','powers','surds'].forEach(id=>{if($(id))$(id).classList.toggle('active',e.target.dataset.panel===id)})}));
+$('ratGo').onclick=()=>{
+ const a=Number($('ratA').value),m=Number($('ratM').value),b=Number($('ratB').value),t=$('ratType').value;
+ if(!Number.isFinite(a)||!Number.isInteger(b)||b<=0){show($('ratResult'),'Enter a numerator and a positive integer radicand.',false);return}
+ if(t==='single'){show($('ratResult'),`${a}/√${b} = (${a}√${b})/${b}. The denominator is now rational.`);return}
+ if(!Number.isInteger(m)){show($('ratResult'),'For this model, enter an integer m.',false);return}
+ const sign=t==='plus'?1:-1, den=m*m-b;
+ if(den===0){show($('ratResult'),'This choice makes the conjugate product zero. Choose m and b so that m² ≠ b.',false);return}
+ const conjugate=sign===1?`${m} − √${b}`:`${m} + √${b}`;
+ const top=`${a}(${conjugate})`, result=`${top} / ${den}`;
+ show($('ratResult'),`${a}/(${m} ${sign===1?'+':'−'} √${b}) × (${conjugate})/(${conjugate}) = <b>${result}</b><br>Because (${m})² − ${b} = ${den}.`);
+};
+$('expGo').onclick=()=>{
+ const a=Number($('base').value),m=Number($('exp1').value),n=Number($('exp2').value),op=$('expOp').value;
+ if(a===0&&op==='div'){show($('expResult'),'Division by a zero base is not allowed.',false);return}
+ let p,rule,expr;
+ if(op==='mul'){p=m+n;rule='add the exponents';expr=`${a}^${m} × ${a}^${n} = ${a}^(${p})`}
+ else if(op==='div'){p=m-n;rule='subtract the exponents';expr=`${a}^${m} ÷ ${a}^${n} = ${a}^(${p})`}
+ else{p=m*n;rule='multiply the exponents';expr=`(${a}^${m})^${n} = ${a}^(${p})`}
+ let val=Math.pow(a,p);show($('expResult'),`<b>${expr}</b><br>Here we ${rule}. Numerical value: ${Number.isFinite(val)?Number(val.toPrecision(8)):'not finite in ordinary calculator range'}.`);
+};
+$('surdGo').onclick=()=>{
+ let n=Number($('surdN').value);if(!Number.isInteger(n)||n<1||n>500){show($('surdResult'),'Enter a whole number from 1 to 500.',false);return}
+ let outside=1,inside=n;for(let k=2;k*k<=inside;k++){while(inside%(k*k)===0){outside*=k;inside/=k*k}}
+ show($('surdResult'),inside===1?`√${n} = <b>${outside}</b>`:`√${n} = <b>${outside}√${inside}</b>`);
+};
+function parseSet(id){return [...new Set($(id).value.split(',').map(x=>x.trim()).filter(Boolean))]}
+$('vennGo').onclick=()=>{
+ let U=parseSet('universe'),A=parseSet('setA'),B=parseSet('setB');
+ let inU=s=>U.includes(s), invalid=[...A,...B].filter(x=>!inU(x));
+ if(invalid.length){show($('vennText'),'Every element of A and B must also belong to U. Add missing elements to U or remove them.',false);return}
+ let onlyA=A.filter(x=>!B.includes(x)),both=A.filter(x=>B.includes(x)),onlyB=B.filter(x=>!A.includes(x)),out=U.filter(x=>!A.includes(x)&&!B.includes(x));
+ $('onlyA').textContent=onlyA.join(', ')||'∅';$('both').textContent=both.join(', ')||'∅';$('onlyB').textContent=onlyB.join(', ')||'∅';$('outside').textContent='Outside: '+(out.join(', ')||'∅');
+ show($('vennText'),`A ∪ B = {${[...new Set([...A,...B])].join(', ')}}<br>A ∩ B = {${both.join(', ')}}<br>A only = {${onlyA.join(', ')}}; B only = {${onlyB.join(', ')}}.`);
+};$('vennGo').click();
+$('countShow').onclick=()=>{$('countResult').className='feedback show ok'};
+const quiz=[
+{q:'What should be multiplied by the numerator and denominator to rationalise 5/√3?',o:['√3','3','5','1/√3'],a:0,e:'Multiplying by √3/√3 gives 5√3/3.'},
+{q:'The conjugate of 4 + √7 is:',o:['4 + √7','4 − √7','−4 + √7','√4 + 7'],a:1,e:'Change the sign between the two terms: 4 − √7.'},
+{q:'Simplify 2³ × 2⁴.',o:['2¹²','2⁷','2¹','2⁻¹'],a:1,e:'For like bases multiplied, add exponents: 3 + 4 = 7.'},
+{q:'What is the value of 5⁰?',o:['0','5','1','−1'],a:2,e:'Any non-zero number raised to zero equals 1.'},
+{q:'Simplify √72.',o:['6√2','8√2','3√8','2√18'],a:0,e:'72 = 36 × 2, so √72 = 6√2.'},
+{q:'A ∪ B contains:',o:['Only common elements','All elements in A or B or both','Only elements outside A','Only elements in A'],a:1,e:'Union combines both sets without repeating elements.'},
+{q:'A ∩ B means:',o:['Elements common to A and B','All elements in either set','Elements in A but not B','The universal set'],a:0,e:'Intersection is the overlap shared by both sets.'},
+{q:'If n(A)=12, n(B)=9 and n(A∩B)=4, what is n(A∪B)?',o:['25','17','21','13'],a:1,e:'12 + 9 − 4 = 17.'},
+{q:'Which is De Morgan’s first law?',o:['(A ∪ B)′ = A′ ∪ B′','(A ∪ B)′ = A′ ∩ B′','A ∪ A′ = ∅','A ∩ B = U'],a:1,e:'The complement of a union equals the intersection of the complements.'},
+{q:'In a class of 55, 34 like cricket and 30 like hockey; everyone likes at least one. How many like both?',o:['19','9','11','64'],a:1,e:'Both = 34 + 30 − 55 = 9.'}
+];
+let answers={};
+function drawQuiz(){
+ $('quizArea').innerHTML=quiz.map((q,i)=>`<div class="qrow"><b>${i+1}. ${q.q}</b><div>${q.o.map((o,j)=>`<label style="font-weight:400"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join('')}</div><button class="secondary" data-check="${i}">Check answer</button><div id="fb${i}" class="feedback"></div></div>`).join('');
+ $('quizArea').querySelectorAll('input[type=radio]').forEach(inp=>inp.onchange=()=>{answers[inp.name.slice(1)]=Number(inp.value);updateQuizCount()});
+ $('quizArea').querySelectorAll('[data-check]').forEach(btn=>btn.onclick=()=>{let i=Number(btn.dataset.check);if(answers[i]===undefined){show($('fb'+i),'Choose an option first.',false);return}show($('fb'+i),(answers[i]===quiz[i].a?'That is right. ':'Not quite. ')+quiz[i].e,answers[i]===quiz[i].a)});
+}
+function updateQuizCount(){let n=Object.keys(answers).length;$('quizCount').textContent=`${n} of ${quiz.length} answered`;$('quizBar').style.width=(n/quiz.length*100)+'%'}
+$('scoreBtn').onclick=()=>{let done=Object.keys(answers).length,score=quiz.filter((q,i)=>answers[i]===q.a).length;show($('scoreResult'),`Your score: <b>${score} / ${quiz.length}</b> (${Math.round(score/quiz.length*100)}%). ${done<quiz.length?'You have answered '+done+' questions; unanswered questions count as not yet attempted.':'Review the explanations for any question you missed.'}`)};
+function updateTasks(){let boxes=[...document.querySelectorAll('.task')],n=boxes.filter(b=>b.checked).length;$('taskCount').textContent=`${n} of ${boxes.length} tasks completed`;$('taskBar').style.width=(n/boxes.length*100)+'%'}
+document.querySelectorAll('.task').forEach(b=>b.addEventListener('change',updateTasks));
+$('resetTasks').onclick=()=>{document.querySelectorAll('.task').forEach(b=>b.checked=false);updateTasks()};
+drawQuiz();updateTasks();
+
+const store={get(k){try{return JSON.parse(localStorage.getItem('pre9-'+k))||[]}catch(e){return []}},set(k,v){try{localStorage.setItem('pre9-'+k,JSON.stringify(v))}catch(e){}}};
+document.querySelectorAll('.feedback,#quizCount').forEach(e=>e.setAttribute('aria-live','polite'));
+// saved checklist
+const boxes=[...document.querySelectorAll('.task')],saved=store.get('tasks');
+boxes.forEach((b,i)=>{b.checked=saved.includes(i);b.addEventListener('change',saveTasks)});
+function saveTasks(){store.set('tasks',boxes.flatMap((b,i)=>b.checked?[i]:[]))}
+$('resetTasks').onclick=()=>{if($('resetTasks').dataset.sure){boxes.forEach(b=>b.checked=false);saveTasks();updateTasks();delete $('resetTasks').dataset.sure;$('resetTasks').textContent='Reset checklist'}else{$('resetTasks').dataset.sure=1;$('resetTasks').textContent='Tap again to clear all ticks'}};
+updateTasks();
+// concepts
+const C=[
+['Rationalising a single surd','Rationalise 6/√2.','6√2/2 = 3√2','Stopping before you simplify 6√2/2.'],
+['Conjugates','Rationalise 1/(√5 − 2).','√5 + 2, because the denominator is 5 − 4 = 1','Multiplying only the denominator by the conjugate.'],
+['Laws of exponents','Simplify (2³)² ÷ 2⁴.','2⁶ ÷ 2⁴ = 4','Adding powers when you should multiply them.'],
+['Negative and fractional powers','Find 8^(−2/3).','Cube root of 8 is 2, so the answer is 1/2² = 1/4','Thinking a negative power gives a negative answer.'],
+['x and 1/x','If x = 2 + √3, find x + 1/x.','1/x = 2 − √3, so the sum is 4','Writing 1/x as 1/2 + 1/√3.'],
+['Union, intersection, complement','U = {1,…,6}, A = {1,2}, B = {2,3}. Find (A ∪ B)′.','{4, 5, 6}','Listing a common element twice.'],
+['De Morgan’s laws','Rewrite (A ∩ B)′.','A′ ∪ B′','Forgetting to swap ∩ and ∪.'],
+['Inclusion–exclusion','n(A)=20, n(B)=15, n(A∪B)=28. Find n(A∩B).','20 + 15 − 28 = 7','Adding the groups without removing the overlap.']];
+let done=store.get('mastered');
+$('mList').innerHTML=C.map((c,i)=>`<details><summary>${c[0]}</summary><p>${c[1]}</p><details><summary>Show answer</summary><p>${c[2]}</p><p class="small">Common mistake: ${c[3]}</p></details><button class="secondary" data-m="${i}"></button></details>`).join('');
+function paint(){document.querySelectorAll('[data-m]').forEach(b=>{const on=done.includes(+b.dataset.m);b.textContent=on?'Unmark':'Mark as mastered';b.parentElement.classList.toggle('done',on)});$('mCount').textContent=`${done.length} of ${C.length} concepts mastered`;$('mBar').style.width=done.length/C.length*100+'%'}
+$('mList').onclick=e=>{const i=e.target.dataset.m;if(i===undefined)return;done=done.includes(+i)?done.filter(x=>x!==+i):[...done,+i];store.set('mastered',done);paint()};paint();
+// drill
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));let ans,streak=0,solved;
+function next(){const t=R(0,2);if(t===0){const k=R(2,7),n=[2,3,5,6,7][R(0,4)];ans=k;$('dQ').textContent=`√${k*k*n} = k√${n}. Find k.`}else if(t===1){const m=R(2,9),n=R(2,9);ans=m-n;$('dQ').textContent=`3^${m} ÷ 3^${n} = 3^p. Find p.`}else{const both=R(2,12),a=both+R(3,20),b=both+R(3,20);ans=both;$('dQ').textContent=`n(A)=${a}, n(B)=${b}, n(A∪B)=${a+b-both}. Find n(A∩B).`}solved=false;$('dA').value='';$('dFb').className='feedback'}
+$('dGo').onclick=()=>{if($('dA').value===''||solved)return;const ok=+$('dA').value===ans;streak=ok?streak+1:0;solved=ok;show($('dFb'),ok?'Correct.':'Not yet. Check your working and try again.',ok);$('dScore').textContent='Streak: '+streak};
+$('dNext').onclick=next;$('dA').onkeydown=e=>{if(e.key==='Enter')$('dGo').click()};next();
+// shading
+$('shade').onclick=e=>{const k=e.target.dataset.s;if(!k)return;$('shade').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));document.querySelectorAll('#venn .r').forEach(p=>p.classList.toggle('on',k.split(' ').includes(p.dataset.r)))};
+// Venn: safe text, no stale labels, no overflow
+const draw=$('vennGo').onclick;
+$('vennGo').onclick=()=>{const ids=['universe','setA','setB'];ids.forEach(i=>$(i).value=$(i).value.replace(/[<>&]/g,''));['onlyA','both','onlyB','outside'].forEach(i=>$(i).textContent='');draw();['onlyA','both','onlyB','outside'].forEach(i=>{const p=$(i).textContent.split(', ');const max=i==='outside'?12:3;if(p.length>max)$(i).textContent=p.slice(0,max).join(', ')+' +'+(p.length-max)})};
+$('vennGo').click();
+// rationaliser: simplest form
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+$('ratGo').onclick=()=>{const out=$('ratResult'),t=$('ratType').value,v=['ratA','ratM','ratB'].map(i=>$(i).value),[a,m,b]=v.map(Number);
+if(v[0]===''||v[2]===''||(t!=='single'&&v[1]==='')||![a,m,b].every(Number.isInteger)||b<=0)return show(out,'Enter whole numbers, with b greater than 0.',false);
+let k=1,r=b;for(let i=2;i*i<=r;i++)while(r%(i*i)===0){k*=i;r/=i*i}
+if(r===1)return show(out,`√${b} = ${k} is rational, so there is no surd to remove. Try a b that is not a perfect square.`,false);
+const s=t==='minus'?-1:1;let p,q,d;
+if(t==='single'){p=0;q=a*k;d=b}else{p=a*m;q=-s*a*k;d=m*m-b}
+const g=gcd(gcd(p,q),d)*Math.sign(d);p/=g;q/=g;d/=g;
+const surd=(Math.abs(q)===1?'':Math.abs(q))+'√'+r,top=q===0?String(p):p?`${p} ${q<0?'−':'+'} ${surd}`:(q<0?'−':'')+surd;
+show(out,`Simplest form: <b>${d===1?top:`(${top}) / ${d}`}</b>`)};
+// exponent guard
+const calc=$('expGo').onclick;
+$('expGo').onclick=()=>{if(['base','exp1','exp2'].some(i=>$(i).value==='')||+$('base').value===0)return show($('expResult'),'Fill in all three boxes and use a non-zero base.',false);calc()};
+// lab 1: power ladder
+function ladder(){const a=+$('plA').value,n=+$('plN').value;let h='<table><tr><th>Power</th><th>Value</th></tr>';for(let i=4;i>=-4;i--){const v=i<0?'1/'+a**-i:a**i;h+=`<tr style="${i===n?'background:#fff0c7;font-weight:700':''}"><td>${a}<sup>${i}</sup></td><td>${v}</td></tr>`}$('plOut').innerHTML=h+'</table>'}
+$('plA').onchange=$('plN').oninput=ladder;ladder();
+// lab 2: surd squares
+let split=false;
+function square(){const n=+$('sqN').value;let k=1;for(let i=2;i*i<=n;i++)if(n%(i*i)===0)k=i;const c=split?k:1,w=196/c,r=n/(k*k);let h='';for(let i=0;i<c*c;i++)h+=`<rect x="${2+i%c*w}" y="${2+Math.floor(i/c)*w}" width="${w}" height="${w}" fill="#cfe6f8" stroke="#1769aa"/><text x="${2+i%c*w+w/2}" y="${7+Math.floor(i/c)*w+w/2}" text-anchor="middle" font-size="12">${split?r:n}</text>`;$('sqSvg').innerHTML=h;$('sqOut').textContent=split?`${k*k} small squares of area ${r}. Each side is √${r}, and ${k} of them make one big side, so √${n} = ${k}√${r}.`:`One square of area ${n}, so its side is √${n}.`;$('sqGo').textContent=split?'Join the squares':'Split the square'}
+$('sqGo').onclick=()=>{split=!split;square()};$('sqN').onchange=()=>{split=false;square()};square();
+// lab 3: conjugate
+let moved=false;
+function conj(){const a=+$('cjA').value,b=+$('cjB').value,q=Math.sqrt(b),u=300/(a+q),A=a*u,Q=q*u,T=A-Q;$('cjSvg').setAttribute('viewBox',`-2 -2 304 ${A+4}`);$('cjSvg').innerHTML=`<rect x="${T}" y="${T}" width="${Q}" height="${Q}" fill="none" stroke="#b42318" stroke-dasharray="5"/><rect width="${A}" height="${T}" fill="#9bcaf0" stroke="#123b5d"/><rect id="cjMove" y="${T}" width="${T}" height="${Q}" fill="#f7d27f" stroke="#123b5d"/>`;move()}
+function move(){const a=+$('cjA').value,q=Math.sqrt(+$('cjB').value),u=300/(a+q),b=+$('cjB').value;$('cjMove').style.transform=moved?`translate(${q*u}px,${(a-q)*u}px) rotate(-90deg)`:'translate(0px,0px) rotate(0deg)';$('cjOut').textContent=moved?`A rectangle (${a} + √${b}) by (${a} − √${b}). Same area: ${a*a} − ${b} = ${a*a-b}. The surds have gone.`:`A square of area ${a*a} with a corner of area ${b} removed leaves ${a*a-b}.`;$('cjGo').textContent=moved?'Put it back':'Move the piece'}
+$('cjA').oninput=$('cjB').oninput=()=>{moved=false;conj()};$('cjGo').onclick=()=>{moved=!moved;move()};conj();
+// lab 4: inclusion-exclusion
+function dots(){const a=+$('ieA').value,b=+$('ieB').value,lo=Math.max(0,a+b-40),hi=Math.min(a,b),el=$('ieX');el.min=lo;el.max=hi;const x=Math.min(hi,Math.max(lo,+el.value));el.value=x;let h='';for(let i=0;i<40;i++){const c=i<a-x?'#1769aa':i<a?'#f2b544':i<a+b-x?'#0b8878':'#c5ced8';h+=`<circle cx="${10+i%10*20}" cy="${12+Math.floor(i/10)*25}" r="8" fill="${c}"/>`}$('ieSvg').innerHTML=h;$('ieOut').innerHTML=`Cricket ${a} + hockey ${b} = ${a+b}, but the ${x} who like both were counted twice.<br><b>At least one game: ${a} + ${b} − ${x} = ${a+b-x}</b>. Neither: ${40-(a+b-x)}.`}
+['ieA','ieB','ieX'].forEach(i=>$(i).oninput=dots);dots();
+// lab 5: sorter
+let pool,cur;const placed=[[],[],[],[]],names=['Neither','A only','B only','Both'];
+function pick(){if(!pool.length){$('soN').textContent='All 20 sorted!';cur=null;return}cur=pool.splice(Math.floor(Math.random()*pool.length),1)[0];$('soN').textContent=cur}
+$('soBtns').onclick=e=>{const g=e.target.dataset.g;if(g===undefined)return;if(cur===null){pool=[...Array(20)].map((_,i)=>i+1);placed.forEach(p=>p.length=0);$('soList').textContent='';$('soFb').className='feedback';return pick()}const right=(cur%2?0:1)+(cur%3?0:2);if(+g!==right)return show($('soFb'),`Check: is ${cur} a multiple of 2? Of 3?`,false);placed[right].push(cur);show($('soFb'),`Yes, ${cur} goes there.`);$('soList').textContent=names.map((n,i)=>`${n}: {${[...placed[i]].sort((x,y)=>x-y).join(', ')}}`).join('  |  ');pick();if(cur===null)$('soFb').innerHTML+=' Tap any region to play again.'};
+pool=[...Array(20)].map((_,i)=>i+1);pick();
+// quiz: lock after checking, allow retry
+$('quizArea').addEventListener('click',e=>{const i=e.target.dataset.check;if(i!==undefined&&answers[i]!==undefined)document.getElementsByName('q'+i).forEach(r=>r.disabled=true)});
+const bind=$('retry');bind.onclick=()=>{answers={};drawQuiz();updateQuizCount();$('scoreResult').className='feedback'};
+</script>
+</body></html>
